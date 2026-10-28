@@ -122,7 +122,7 @@ Maintain accessibility: semantic landmarks and heading order, meaningful alt tex
 
 ## Integrations and publication
 
-The ordering CTA is intentionally gated. It may render only when all of these are true:
+The legacy harvest-specific ordering CTA is intentionally gated. It may render only when all of these are true:
 
 - `harvest.orderUrlVerified` is `true` after end-to-end verification.
 - `harvest.availability` is `"open"`.
@@ -131,6 +131,8 @@ The ordering CTA is intentionally gated. It may render only when all of these ar
 - Guarantee terms are present.
 
 Use `availability: "sold-out"` to close ordering while keeping the harvest-list path available, or `"closed"` for another closure. Do not bypass these gates in a template.
+
+The owner subsequently supplied and explicitly requested six Square Buy buttons: Taste Test (1 lb), Shrimp Dinner (3 lb), Family Feast (5 lb), Shrimp Boil (10 lb), Freezer Stock Up (20 lb), then Custom Lbs. These approved direct checkout links use `harvest.squareCheckoutEnabled` and `harvest.squarePackages`, independently of the legacy harvest-specific destination. Keep that approved order, derive prices from `pricePerPound`, and never reuse the expired harvest date as a current pickup promise. The legacy URL and its verification/terms gates still apply when that legacy flow is used. The Square links were checked for successful redirects and matching PurBlu item titles; no payment or checkout completion was performed.
 
 The harvest-list page conditionally loads Sender's universal script through `senderForm` and must retain the hosted `site.signupUrl` fallback. If the form/account changes, update and verify the Sender account identifier and hosted URL together. Test submissions only with an approved address and method; do not send unsolicited email.
 

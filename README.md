@@ -1,6 +1,6 @@
 # PurBlu website
 
-Eleventy static website implementing the shared foundation plus all nine introduction modules from `web_plan/action.md` step 4. Step 5 now includes the About story modules and expanded contact, press, pre-order, and harvest-list pages. The recipe page remains a placeholder by request. Ordering remains gated pending verification and terms; harvest-list signup uses Sender with a hosted-form fallback.
+Eleventy static website implementing the shared foundation plus all nine introduction modules from `web_plan/action.md` step 4. Step 5 now includes the About story modules and expanded contact, press, order, and harvest-list pages. The recipe page remains a placeholder by request. The order page uses six owner-supplied Square Buy buttons; harvest-list signup uses Sender with a hosted-form fallback.
 
 For service URLs, account IDs and operational context, see [Systems handoff](docs/system-handoff.md).
 
@@ -44,7 +44,13 @@ This independent copy belongs to `mitthemonkey`. The generated site still target
 
 Build with `pnpm build`, then run `pnpm validate:build`. Publish the contents of `dist/` to the host's web root, including the `assets/` directory. Do not upload the source tree as the public website.
 
-The build compares the listed harvest date with today's date in the harvest timezone. Past dates show a harvest-alert signup instead of an upcoming-harvest promotion or checkout. When a new harvest is confirmed, update `_data/harvest.json` coherently and rebuild. All existing checkout verification and terms gates still apply.
+The build compares the listed harvest date with today's date in the harvest timezone. Past dates show a harvest-alert signup instead of an upcoming-harvest promotion. When a new harvest is confirmed, update `_data/harvest.json` coherently and rebuild. The legacy harvest checkout verification and terms gates still apply.
+
+## Square Buy buttons
+
+The owner supplied six direct Square checkout links and requested this display order: Taste Test (1 lb), Shrimp Dinner (3 lb), Family Feast (5 lb), Shrimp Boil (10 lb), Freezer Stock Up (20 lb), then Custom Lbs. Their labels, weights, and exact URLs are in `_data/harvest.json` under `squarePackages`; displayed prices derive from `pricePerPound`. `squareCheckoutEnabled` enables this owner-approved flow independently of the older harvest-specific URL. Buttons open Square checkout in a new tab and collect no card data on this static website.
+
+The six links successfully redirected to PurBlu item checkout pages. Payment completion, custom quantity editing, pickup scheduling, stock limits, and checkout policies have not been tested. Confirm those settings in Square before publishing. This release does not change the Square account or invent a new harvest date, availability, or refund policy.
 
 Dependency updates may arrive as Dependabot pull requests. Review and validate them before merging.
 

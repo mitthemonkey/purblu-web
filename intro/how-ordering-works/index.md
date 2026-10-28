@@ -6,4 +6,4 @@ permalink: false
 eyebrow: How ordering works
 headline: Your next local shrimp dinner starts here.
 ---
-Join the harvest list for announcements. Online ordering opens only when availability, pickup details, and order terms are confirmed.
+Choose a package on our order page and continue to secure Square checkout. Contact the farm to confirm current availability and pickup arrangements before paying.

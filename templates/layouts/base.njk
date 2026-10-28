@@ -51,7 +51,7 @@
         <span></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="/pre-orders/index.html">Harvest &amp; pickup</a>
+        <a href="/pre-orders/index.html">{% if harvest.squareCheckoutEnabled %}Order shrimp{% else %}Harvest &amp; pickup{% endif %}</a>
         <a href="/about/index.html">Our story</a>
         <a href="/about/press.html">Press</a>
         <a href="/about/contact.html">Contact us</a>
