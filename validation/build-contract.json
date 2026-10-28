@@ -41,6 +41,48 @@
       "requiredIn": [
         "about/press-releases/shrimp-raised-in-minnesota/index.html"
       ]
+    },
+    {
+      "name": "Square checkout: Taste Test",
+      "url": "https://square.link/u/CwMCew6M?src=embed",
+      "requiredIn": [
+        "pre-orders/index.html"
+      ]
+    },
+    {
+      "name": "Square checkout: Shrimp Dinner",
+      "url": "https://square.link/u/ZajtBKg9?src=embed",
+      "requiredIn": [
+        "pre-orders/index.html"
+      ]
+    },
+    {
+      "name": "Square checkout: Family Feast",
+      "url": "https://square.link/u/bo6lXxZG?src=embed",
+      "requiredIn": [
+        "pre-orders/index.html"
+      ]
+    },
+    {
+      "name": "Square checkout: Shrimp Boil",
+      "url": "https://square.link/u/P1qQOLsu?src=embed",
+      "requiredIn": [
+        "pre-orders/index.html"
+      ]
+    },
+    {
+      "name": "Square checkout: Freezer Stock Up",
+      "url": "https://square.link/u/5DZf8nuP?src=embed",
+      "requiredIn": [
+        "pre-orders/index.html"
+      ]
+    },
+    {
+      "name": "Square checkout: Custom Lbs",
+      "url": "https://square.link/u/KRvmo3Lp?src=embed",
+      "requiredIn": [
+        "pre-orders/index.html"
+      ]
     }
   ],
   "requiredExternalResources": [

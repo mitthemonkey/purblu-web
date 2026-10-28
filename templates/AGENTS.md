@@ -8,6 +8,7 @@ Templates own HTML structure and presentation; content records own editable copy
 - `modules/*.njk` receive front matter plus rendered Markdown via the `moduleData` filter and Eleventy Render plugin. A module's `template` front-matter value is a rendering declaration, not an Eleventy `layout`.
 - Render changing harvest and site-wide values from `harvest` and `site`; never hard-code duplicates.
 - Keep the pre-order eligibility conditions intact. Do not expose an external order link by checking only availability or URL presence.
+- The owner-approved Square Buy-button flow is controlled separately by `harvest.squareCheckoutEnabled` and uses the exact `harvest.squarePackages` links. Its explicit approval is documented in the root contributor guide; preserve the gates on the legacy harvest-specific URL.
 - Load third-party scripts only on pages that need them. Keep a visible hosted-form fallback when Sender is enabled.
 - Treat `| safe` as a trust boundary. Use it only for repository-controlled rendered Markdown/markup, never for untrusted visitor or remote input.
 - Preserve semantic sections, unique IDs, `aria-labelledby` relationships, skip navigation, heading order, visible focus, lazy loading for non-hero images, explicit image dimensions, and meaningful alt text.

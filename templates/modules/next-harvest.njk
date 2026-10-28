@@ -1,10 +1,18 @@
 <section class="module harvest-module" aria-labelledby="harvest-title">
   <div class="shell harvest-grid">
-    <div><p class="eyebrow eyebrow-light">{{ eyebrow }}</p><h2 id="harvest-title">{{ headline }}</h2><div class="module-copy">{{ content | safe }}</div></div>
+    <div><p class="eyebrow eyebrow-light">{% if harvestIsPast %}{{ waitingEyebrow }}{% else %}{{ eyebrow }}{% endif %}</p><h2 id="harvest-title">{% if harvestIsPast %}{{ waitingHeadline }}{% else %}{{ headline }}{% endif %}</h2><div class="module-copy">{% if harvestIsPast %}<p>{{ waitingCopy }}</p>{% else %}{{ content | safe }}{% endif %}</div></div>
     <div class="harvest-card" aria-label="Harvest details">
+      {% if harvestIsPast %}
+      <p class="eyebrow">Harvest updates</p>
+      <p class="harvest-date"><span>The next date is still to come.</span><small>Local pickup · Jordan, Minnesota</small></p>
+      <p>New harvest dates and order details will be shared when confirmed.</p>
+      <a class="button coral" href="/harvest-list/index.html">Get harvest alerts <span aria-hidden="true">→</span></a>
+      <p><a href="/about/contact.html">Ask about availability →</a></p>
+      {% else %}
       <p class="harvest-date"><span>{{ harvest.displayDate }}</span><small>{{ harvest.pickupWindow }} · Jordan pickup</small></p>
-      <dl class="harvest-facts"><div><dt>Price</dt><dd>{{ harvest.pricePerPound | money }}/lb</dd></div><div><dt>Packages</dt><dd>{% for pounds in harvest.packagePounds %}{{ pounds }} lb{% if not loop.last %} · {% endif %}{% endfor %}</dd></div><div><dt>Product</dt><dd>Whole, head-on, shell-on</dd></div></dl>
+      <dl class="harvest-facts"><div><dt>Price</dt><dd>{{ harvest.pricePerPound | money }}/lb</dd></div><div><dt>Packages</dt><dd>{% for pounds in harvest.packagePounds %}{{ pounds }} lb{% if not loop.last %} · {% endif %}{% endfor %}</dd></div><div><dt>Planned product</dt><dd>{{ harvest.productForm }}</dd></div></dl>
       <a class="button coral" href="/pre-orders/index.html">View harvest details <span aria-hidden="true">→</span></a>
+      {% endif %}
     </div>
   </div>
 </section>

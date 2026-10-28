@@ -4,6 +4,6 @@ order: 5
 template: modules/how-ordering-works.njk
 permalink: false
 eyebrow: How ordering works
-headline: From reservation to pickup in three simple steps.
+headline: Your next local shrimp dinner starts here.
 ---
-We’re finalizing the online ordering details. Until the complete reservation terms and working order link are ready, the site will show harvest information without pretending to accept an order.
+Choose a package on our order page and continue to secure Square checkout. Contact the farm to confirm current availability and pickup arrangements before paying.

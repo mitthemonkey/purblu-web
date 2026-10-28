@@ -5,7 +5,7 @@ template: modules/fresh-local.njk
 permalink: false
 eyebrow: Raised in Jordan, Minnesota
 headline: Fresh shrimp, raised close to home.
-primaryLabel: Pre-order shrimp
+primaryLabel: Order shrimp
 primaryUrl: /pre-orders/index.html
 secondaryLabel: Get harvest alerts
 secondaryUrl: /harvest-list/index.html

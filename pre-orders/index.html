@@ -1,8 +1,47 @@
 ---
-layout: layouts/page.njk
-title: Pre-order shrimp
+layout: layouts/base.njk
+title: Order PurBlu shrimp
+description: Choose your PurBlu shrimp package, from 1 to 20 pounds or a custom quantity, and continue to secure Square checkout.
 ---
-<p>Our next harvest is planned for <strong>{{ harvest.displayDate }}</strong>, with pickup from {{ harvest.pickupWindow }} in Jordan.</p>
+<article class="page shell order-page">
+<a class="back" href="/">← Back to PurBlu</a>
+<p class="eyebrow">PurBlu · Jordan, Minnesota</p>
+<h1>{{ title }}</h1>
+{% if harvest.squareCheckoutEnabled %}
+{% if harvest.promotion %}
+<aside class="promo-banner" aria-label="Special offer">
+  <p>Use Code <strong>{{ harvest.promotion.code }}</strong> for <strong>${{ harvest.promotion.pricePerPound }}/Lb</strong></p>
+</aside>
+{% endif %}
+<div class="order-intro">
+  <p>Choose the amount that fits your table. {% if harvest.promotion %}Package prices below are before the promo code.{% else %}Every package is {{ harvest.pricePerPound | money }} per pound.{% endif %}</p>
+  <p class="small-note">Buy buttons open secure Square checkout in a new tab.</p>
+</div>
+<section class="package-grid" aria-label="Shrimp packages">
+  {% for package in harvest.squarePackages %}
+  <article class="package-card" aria-labelledby="package-{{ loop.index }}">
+    <p class="package-weight">{% if package.pounds %}{{ package.pounds }} <span>lb</span>{% else %}{{ package.cardHeading or package.name }}{% endif %}</p>
+    <h2 id="package-{{ loop.index }}">{{ package.cardSubheading or package.name }}</h2>
+    <p class="package-price">{% if package.pounds %}{{ (package.pounds * harvest.pricePerPound) | money }}{% else %}{{ harvest.pricePerPound | money }}<span>/lb</span>{% endif %}</p>
+    <a class="button primary" href="{{ package.url }}" target="_blank" rel="noopener noreferrer" aria-label="Buy {{ package.name }}{% if package.pounds %}, {{ package.pounds }} {% if package.pounds == 1 %}pound{% else %}pounds{% endif %}{% endif %} — opens Square checkout in a new tab">Buy now <span aria-hidden="true">↗</span></a>
+  </article>
+  {% endfor %}
+</section>
+<section class="notice order-pickup" aria-labelledby="pickup-heading">
+  <h2 id="pickup-heading">Pickup in Jordan</h2>
+  <p>{{ harvest.pickupAddress }}</p>
+  {% if not harvestIsPast and harvest.date %}<p>Planned harvest: {{ harvest.displayDate }}, {{ harvest.pickupWindow }} Central Time.</p>{% endif %}
+  <p>Confirm availability and pickup arrangements before paying. <a href="/about/contact.html">Contact the farm</a> with any questions.</p>
+</section>
+{% elif harvestIsPast %}
+<p class="notice">The previously listed harvest date, {{ harvest.displayDate }}, has passed. A new date has not been confirmed on this website.</p>
+<p>Join our harvest list for upcoming dates and ordering announcements, or contact the farm to ask about availability.</p>
+<div class="actions"><a class="button primary" href="/harvest-list/index.html">Get harvest alerts →</a><a class="button secondary" href="/about/contact.html">Contact the farm →</a></div>
+<h2>Pickup in Jordan</h2><p>{{ harvest.pickupAddress }}. Please wait for confirmed pickup instructions before making a trip.</p>
+{% else %}
+<p>Our next harvest is planned for <strong>{{ harvest.displayDate }}</strong>, with pickup from {{ harvest.pickupWindow }} Central Time in Jordan.</p>
 <dl class="details"><div><dt>Price</dt><dd>{{ harvest.pricePerPound | money }} per pound</dd></div><div><dt>Packages</dt><dd>{% for pounds in harvest.packagePounds %}{{ pounds }} lb{% if not loop.last %}, {% endif %}{% endfor %}</dd></div><div><dt>Pickup</dt><dd>{{ harvest.pickupAddress }}</dd></div></dl>
 <h2>What you’ll receive</h2><p>PurBlu plans to offer whole, head-on, shell-on shrimp. Product form, packaging, and shrimp size count will be confirmed before ordering opens.</p>
 {% if harvest.orderUrlVerified and harvest.availability == 'open' and harvest.paymentTerms and harvest.cancellationTerms and harvest.guaranteeTerms %}<p>{{ harvest.paymentTerms }}</p><p>{{ harvest.cancellationTerms }}</p><p>{{ harvest.guaranteeTerms }}</p><a class="button primary" href="{{ harvest.orderUrl }}">Continue to pre-order →</a>{% elif harvest.availability == 'sold-out' %}<p>This harvest is sold out.</p><a href="/harvest-list/index.html">Get harvest alerts →</a>{% else %}<p class="notice">Online pre-orders are not available here yet. Please check back for availability and full ordering details.</p>{% endif %}
+{% endif %}
+</article>

@@ -1,10 +1,16 @@
 {
   "date": "2026-09-26",
   "displayDate": "September 26, 2026",
-  "pickupWindow": "9 am–5 pm",
+  "pickupWindow": "9 am\u20135 pm",
   "timezone": "America/Chicago",
   "pricePerPound": 22,
-  "packagePounds": [1, 5, 10],
+  "packagePounds": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
   "pickupAddress": "16650 Pueblo Blvd, Jordan, MN 55352",
   "availability": "unconfirmed",
   "productForm": "whole, head-on, shell-on shrimp",
@@ -15,5 +21,44 @@
   "cancellationTerms": null,
   "guaranteeTerms": null,
   "delivery": null,
-  "sizeCount": null
+  "sizeCount": null,
+  "squareCheckoutEnabled": true,
+  "squarePackages": [
+    {
+      "name": "Taste Test",
+      "pounds": 1,
+      "url": "https://square.link/u/CwMCew6M?src=embed"
+    },
+    {
+      "name": "Shrimp Dinner",
+      "pounds": 3,
+      "url": "https://square.link/u/ZajtBKg9?src=embed"
+    },
+    {
+      "name": "Family Feast",
+      "pounds": 5,
+      "url": "https://square.link/u/bo6lXxZG?src=embed"
+    },
+    {
+      "name": "Shrimp Boil",
+      "pounds": 10,
+      "url": "https://square.link/u/P1qQOLsu?src=embed"
+    },
+    {
+      "name": "Freezer Stock Up",
+      "pounds": 20,
+      "url": "https://square.link/u/5DZf8nuP?src=embed"
+    },
+    {
+      "name": "Custom Lbs",
+      "pounds": null,
+      "url": "https://square.link/u/KRvmo3Lp?src=embed",
+      "cardHeading": "Custom order",
+      "cardSubheading": "Contact sales for orders over 300Lbs"
+    }
+  ],
+  "promotion": {
+    "code": "FIRSTHARVEST",
+    "pricePerPound": 19.99
+  }
 }

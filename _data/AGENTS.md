@@ -14,6 +14,7 @@ This directory contains the authoritative mutable values used across the site. K
 - Set `orderUrlVerified: true` only after the complete redirected destination works and has been tested safely.
 - Do not open ordering without non-empty payment, cancellation, and guarantee terms. The template deliberately requires every gate.
 - When a harvest changes, review every field together and rebuild all consuming pages.
+- `squareCheckoutEnabled` and `squarePackages` hold the owner-approved Square Buy buttons. They are a separate, explicitly requested direct checkout flow; do not set the legacy `orderUrlVerified` flag because these links exist. Preserve fixed packages in ascending pounds with Custom Lbs last, derive prices from `pricePerPound`, and do not imply a confirmed pickup date from an expired harvest record.
 
 ## `site.json`
 

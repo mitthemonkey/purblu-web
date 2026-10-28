@@ -1,6 +1,6 @@
 # PurBlu website
 
-Eleventy static website implementing the shared foundation plus all nine introduction modules from `web_plan/action.md` step 4. Step 5 now includes the About story modules and expanded contact, press, pre-order, and harvest-list pages. The recipe page remains a placeholder by request. Ordering remains gated pending verification and terms; harvest-list signup uses Sender with a hosted-form fallback.
+Eleventy static website implementing the shared foundation plus all nine introduction modules from `web_plan/action.md` step 4. Step 5 now includes the About story modules and expanded contact, press, order, and harvest-list pages. The recipe page remains a placeholder by request. The order page uses six owner-supplied Square Buy buttons; harvest-list signup uses Sender with a hosted-form fallback.
 
 For service URLs, account IDs and operational context, see [Systems handoff](docs/system-handoff.md).
 
@@ -13,7 +13,7 @@ To deploy changes to the porkbun website, push to main or better yet, merge in a
 If this is unfamiliar, feel free to ask ChatGPT/Codex to install and set this up for you. 
 If you are using Windows 11, you may find it beneficial to install WSL, but that shouldn't be necessary.
 
-1. Install `git` and clone repo `https://github.com/deichholz/purblu-web.git`
+1. Install `git` and clone repo `https://github.com/mitthemonkey/purblu-web.git`
   - git cli OR
   - github's Desktop App at `https://desktop.github.com/download/`
 2. Install `node` (I recommend using a tool called `nvm` to install, but just get it installed any way that works)
@@ -38,8 +38,22 @@ pnpm validate:build
 
 Production build deletes only generated `dist/` and rebuilds it. Build validation checks the required routes, links, resources, file types, file sizes, and publication boundaries described in `validation/build-contract.json`. Do not edit or commit `dist/`; never store source work there. The lockfile pins dependencies. No CMS, backend, service secrets, or customer data are stored here.
 
-## Periodically, you may be prompted to update packages.
-- This will usually happen as a Pull Request from 
+## Release preparation
+
+This independent copy belongs to `mitthemonkey`. The generated site still targets `https://www.purblushrimp.com`; connecting this copy to a web host is a separate step. Its GitHub workflow updates only this repository's `production` branch.
+
+Build with `pnpm build`, then run `pnpm validate:build`. Publish the contents of `dist/` to the host's web root, including the `assets/` directory. Do not upload the source tree as the public website.
+
+The build compares the listed harvest date with today's date in the harvest timezone. Past dates show a harvest-alert signup instead of an upcoming-harvest promotion. When a new harvest is confirmed, update `_data/harvest.json` coherently and rebuild. The legacy harvest checkout verification and terms gates still apply.
+
+## Square Buy buttons
+
+The owner supplied six direct Square checkout links and requested this display order: Taste Test (1 lb), Shrimp Dinner (3 lb), Family Feast (5 lb), Shrimp Boil (10 lb), Freezer Stock Up (20 lb), then Custom Lbs. Their labels, weights, and exact URLs are in `_data/harvest.json` under `squarePackages`; displayed prices derive from `pricePerPound`. `squareCheckoutEnabled` enables this owner-approved flow independently of the older harvest-specific URL. Buttons open Square checkout in a new tab and collect no card data on this static website.
+
+The six links successfully redirected to PurBlu item checkout pages. Payment completion, custom quantity editing, pickup scheduling, stock limits, and checkout policies have not been tested. Confirm those settings in Square before publishing. This release does not change the Square account or invent a new harvest date, availability, or refund policy.
+
+Dependency updates may arrive as Dependabot pull requests. Review and validate them before merging.
+
 ## Build validation contract
 
 `validation/build-contract.json` is the reviewable publication contract. Add generated pages to `requiredFiles`. Add a customer-facing destination to `requiredExternalLinks` with the exact generated pages where its anchor must remain present. Put third-party scripts and stylesheets in `requiredExternalResources`. Use `forbiddenExternalLinks` for destinations that must not yet be exposed, and `forbiddenPaths` for source or internal material that must never enter the public artifact.
@@ -102,7 +116,7 @@ Populate public email/phone and social URLs only after business confirmation. So
 
 ## Assets, recipes and press
 
-See `docs/assets.md` for provenance, rights/status, captions and replacement instructions. The hero is a labeled sketch, not actual product photography. Replace both responsive hero files with approved real photos and update the module's alt text/caption and dimensions together. Approved logo is preserved unaltered in originals and proportionately resized for the header. The favicon uses a shrimp-only adaptation with text and long antennae removed for readability at small sizes.
+See `docs/assets.md` for provenance, rights/status, captions and replacement instructions. The current hero uses the existing `purblu-product-closeup.webp` asset. Update image paths, alt text, captions, and dimensions together when replacing imagery. Approved logo is preserved unaltered in originals and proportionately resized for the header. The favicon uses a shrimp-only adaptation with text and long antennae removed for readability at small sizes.
 
 Use `docs/preparation-copy.md` for the drafted cleaning guidance and two recipes. It cites the FDA for handling temperatures and storage. Trial the recipes with harvest-size shrimp and confirm yield before copying to the public recipes page. For a new recipe, create `recipes/recipe-name.md`, set `layout: layouts/page.njk`, a title and explicit permalink; add a link from the recipes index.
 
