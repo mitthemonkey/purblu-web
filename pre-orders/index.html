@@ -8,8 +8,13 @@ description: Choose your PurBlu shrimp package, from 1 to 20 pounds or a custom 
 <p class="eyebrow">PurBlu · Jordan, Minnesota</p>
 <h1>{{ title }}</h1>
 {% if harvest.squareCheckoutEnabled %}
+{% if harvest.promotion %}
+<aside class="promo-banner" aria-label="Special offer">
+  <p>Use Code <strong>{{ harvest.promotion.code }}</strong> for <strong>${{ harvest.promotion.pricePerPound }}/Lb</strong></p>
+</aside>
+{% endif %}
 <div class="order-intro">
-  <p>Choose the amount that fits your table. Every package is {{ harvest.pricePerPound | money }} per pound.</p>
+  <p>Choose the amount that fits your table. {% if harvest.promotion %}Package prices below are before the promo code.{% else %}Every package is {{ harvest.pricePerPound | money }} per pound.{% endif %}</p>
   <p class="small-note">Buy buttons open secure Square checkout in a new tab.</p>
 </div>
 <section class="package-grid" aria-label="Shrimp packages">

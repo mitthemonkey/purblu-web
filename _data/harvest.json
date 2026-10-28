@@ -56,5 +56,9 @@
       "cardHeading": "Custom order",
       "cardSubheading": "Contact sales for orders over 300Lbs"
     }
-  ]
+  ],
+  "promotion": {
+    "code": "FIRSTHARVEST",
+    "pricePerPound": 19.99
+  }
 }
