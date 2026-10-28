@@ -6,4 +6,4 @@ permalink: false
 eyebrow: Common questions
 headline: The details before harvest day.
 ---
-Here are the answers we can confirm today. Ordering, payment, cancellation, delivery, and availability details will be added once the complete customer flow is ready.
+Get to know the product and pickup process. For current availability or a question about your order, contact the farm.

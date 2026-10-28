@@ -5,10 +5,10 @@ template: modules/fresh-local.njk
 permalink: false
 eyebrow: Raised in Jordan, Minnesota
 headline: Fresh shrimp, raised close to home.
-primaryLabel: Pre-order shrimp
-primaryUrl: /pre-orders/index.html
-secondaryLabel: Get harvest alerts
-secondaryUrl: /harvest-list/index.html
+primaryLabel: Get harvest alerts
+primaryUrl: /harvest-list/index.html
+secondaryLabel: Harvest & pickup details
+secondaryUrl: /pre-orders/index.html
 image: /assets/purblu-product-closeup.webp
 imageSmall: /assets/purblu-product-closeup.webp
 imageAlt: A live blue shrimp held above a PurBlu growing tank.

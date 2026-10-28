@@ -42,12 +42,13 @@ The current product is planned as whole, head-on, shell-on shrimp. Packaging mat
 - `scripts/build.mjs` removes only generated `dist/` and performs a production build.
 - There is no CMS, backend, secret store, or customer database in this repository.
 
-The current `package.json` does not define working `start` or `build` scripts. Until those scripts are deliberately added, use:
+Use the existing package scripts for local development and release verification:
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec eleventy --serve
-node scripts/build.mjs
+pnpm dev
+pnpm build
+pnpm validate:build
 ```
 
 Do not use `pnpm test`; its current placeholder intentionally exits with an error.

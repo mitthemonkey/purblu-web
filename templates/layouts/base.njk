@@ -15,6 +15,8 @@
   <meta property="og:description" content="{{ description or site.description }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site.origin }}{{ canonical or page.url }}">
+  <meta property="og:image" content="{{ site.origin }}/assets/purblu-product-closeup.webp">
+  <meta property="og:image:alt" content="A live blue shrimp held above a PurBlu growing tank.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -49,9 +51,10 @@
         <span></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="/about/index.html">Our Story</a>
+        <a href="/pre-orders/index.html">Harvest &amp; pickup</a>
+        <a href="/about/index.html">Our story</a>
         <a href="/about/press.html">Press</a>
-        <a href="/about/contact.html">Contact Us</a>
+        <a href="/about/contact.html">Contact us</a>
         <!--<a href="/recipes/index.html">Recipes</a>-->
       </nav>
     </div>
@@ -71,16 +74,21 @@
     const siteNav = document.querySelector('.site-nav');
 
     if (header && navToggle && siteNav) {
+      const closeNavigation = () => {
+        header.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      };
       navToggle.addEventListener('click', () => {
         const isOpen = header.classList.toggle('nav-open');
         navToggle.setAttribute('aria-expanded', String(isOpen));
       });
 
-      siteNav.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          header.classList.remove('nav-open');
-          navToggle.setAttribute('aria-expanded', 'false');
-        });
+      siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNavigation));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && header.classList.contains('nav-open')) {
+          closeNavigation();
+          navToggle.focus();
+        }
       });
     }
   </script>

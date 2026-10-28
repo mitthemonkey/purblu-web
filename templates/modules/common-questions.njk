@@ -3,8 +3,8 @@
   <div class="faqs" aria-labelledby="faq-title">
     <details><summary>Where is pickup?</summary><p>{{ harvest.pickupAddress }}, during the announced pickup window.</p></details>
     <details><summary>What does “whole shrimp” mean?</summary><p>The head and shell are intact. You can cook them whole or clean and peel them first.</p></details>
-    <details><summary>What quantities are available?</summary><p>{% for pounds in harvest.packagePounds %}{{ pounds }} lb{% if not loop.last %}, {% endif %}{% endfor %} packages at {{ harvest.pricePerPound | money }} per pound.</p></details>
+    <details><summary>What quantities are available?</summary><p>{% if harvestIsPast %}Quantities and pricing for the next harvest will be shared when confirmed. <a href="/harvest-list/index.html">Get harvest alerts</a> or <a href="/about/contact.html">contact the farm</a>.{% else %}Planned packages: {% for pounds in harvest.packagePounds %}{{ pounds }} lb{% if not loop.last %}, {% endif %}{% endfor %}, at {{ harvest.pricePerPound | money }} per pound. Check the <a href="/pre-orders/index.html">harvest details</a> for ordering status.{% endif %}</p></details>
     <details><summary>Do you deliver?</summary><p>Delivery is not confirmed. Current harvest details are for pickup in Jordan.</p></details>
-    <details><summary>How should I keep shrimp cold?</summary><p>Bring an insulated cooler with ice or cold packs. See our preparation page for storage and cooking guidance.</p></details>
+    <details><summary>What should I bring for pickup?</summary><p>Bring an insulated cooler with ice or cold packs, and follow the pickup instructions provided with your order.</p></details>
   </div>
 </div></section>
