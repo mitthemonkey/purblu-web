@@ -52,7 +52,9 @@
     {
       "name": "Custom Lbs",
       "pounds": null,
-      "url": "https://square.link/u/KRvmo3Lp?src=embed"
+      "url": "https://square.link/u/KRvmo3Lp?src=embed",
+      "cardHeading": "Custom order",
+      "cardSubheading": "Contact sales for orders over 300Lbs"
     }
   ]
 }
