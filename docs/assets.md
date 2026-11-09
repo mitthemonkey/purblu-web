@@ -22,3 +22,15 @@ Replace hero images with approved actual photographs when available. Keep the sa
 ## Press biography portraits — September 18, 2026
 
 Tim Gregory and Jean Spencer portraits supplied by the user as assets/tim.jpg and assets/jean.jpg. Use in their respective press bios authorized by the user's request on September 18, 2026; photographer and copyright owner were not supplied. Original JPEGs preserved in assets/originals/ as well as their supplied locations. Web derivatives: assets/tim-bio.jpg (480 × 595) and assets/jean-bio.jpg (480 × 552), proportionally resized without cropping. Display width: 180 px. Alt text: Portrait of Tim Gregory / Portrait of Jean Spencer. The adjacent biography heading identifies each person; no separate caption. Download permission is not established.
+
+## Approved replacement group photograph, November 9, 2026
+
+- Source: user-provided PurBlu Google Photos album, photo dated September 11, 2026, 11:12:37 AM.
+- Exact source: https://photos.google.com/share/AF1QipOGyembLVj-Kk2jmZEXa0AIgTENIpeuAasHGjGrs5kz8buj5PVT4soWVueKtO_5zQ/photo/AF1QipOx7E_CDUncr4p3H9iCpAymYrl762fS1HNgo_PN?key=bHpJWTM0ZjRteDZMekZLeEw0OWkzSjJGTC1HbGJB
+- Permission: Tim explicitly approved this photograph for replacing website group photos, then explicitly approved the press-release photo update and saving this record in the existing GitHub repository on November 9, 2026. Photographer/copyright holder not supplied.
+- Pictured identities: PurBlu and Morning Glory Valley group; individual names are not inferred.
+- Source photograph: 4000 x 3000; available from the album above.
+- Web derivative: `assets/purblu-group-2026-09-11.webp`, 1600 x 1200, original composition and aspect ratio preserved.
+- Placements: homepage growers section, both About story sections, and existing press-release hero. Supersedes the earlier two team photographs in these placements.
+- Alt text: The PurBlu and Morning Glory Valley group standing beside shrimp-growing tanks inside the facility.
+- No new public caption. This internal record is excluded from the public build.

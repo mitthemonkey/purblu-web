@@ -7,10 +7,10 @@ releaseDate: "2026-09-02"
 displayDate: September 2, 2026
 permalink: /about/press-releases/shrimp-raised-in-minnesota/index.html
 dek: New Jordan farm pairs sustainable aquaculture technology with experienced leadership and young entrepreneurship to bring locally raised shrimp, raised without antibiotics in the feed, to the Twin Cities.
-heroImage: /assets/purblu-team-photo-with-additional-member-v3.webp
-heroAlt: The PurBlu and Morning Glory Valley team gathered inside the shrimp-growing facility in Jordan, Minnesota.
-heroWidth: 1575
-heroHeight: 999
+heroImage: /assets/purblu-group-2026-09-11.webp
+heroAlt: The PurBlu and Morning Glory Valley group standing beside shrimp-growing tanks inside the facility.
+heroWidth: 1600
+heroHeight: 1200
 ---
 **For immediate release**
 
