@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-20",
-  "displayDate": "November 20–21, 2026",
-  "pickupWindow": "Friday, November 20, 4–6 pm; Saturday, November 21, 10 am–4 pm",
+  "date": "2026-11-21",
+  "displayDate": "November 21, 2026",
+  "pickupWindow": "Saturday, November 21, 10 am–4 pm",
   "timezone": "America/Chicago",
   "pricePerPound": 22,
   "packagePounds": [
@@ -64,11 +64,6 @@
   },
   "endDate": "2026-11-21",
   "pickupDays": [
-    {
-      "date": "2026-11-20",
-      "label": "Friday, November 20",
-      "hours": "4–6 pm"
-    },
     {
       "date": "2026-11-21",
       "label": "Saturday, November 21",
