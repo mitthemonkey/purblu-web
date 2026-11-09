@@ -28,3 +28,13 @@ Initially reviewed September 10, 2026; configuration references updated Septembe
 - Press approval, final contacts and release date, ministry wording, and downloadable photo rights.
 
 All nine introduction modules, the About modules, contact, press, pre-order, and harvest-list pages are implemented. The recipe page remains an intentional placeholder. Indexing is enabled in `_data/site.json`; ordering remains gated by destination verification, availability, and terms.
+
+## November harvest update, November 9, 2026
+
+Owner confirmed November 20–21, 2026 pickup: Friday 4–6 pm and Saturday 10 am–4 pm, Central Time. Total harvest sale allocation: 500 lb. This is a total allocation, not a live remaining-stock count. Website dates, hours, product description and limited-quantity messaging updated together. Whole, head-on, shell-on description approved by the owner's instruction to implement the reviewed changes.
+
+Public Square checkout tests: all six supplied links open the expected PurBlu items at the expected base prices. Custom quantity 3 gives a $66 subtotal. FIRSTHARVEST applies a 10% discount on all six links, equivalent to $19.80/lb before tax and surcharge, not the intended $19.99/lb. Keep the coupon banner but suppress the exact advertised discounted price until Square is corrected and retested. Website promotion.pricePerPound retains the owner's intended $19.99 target; priceVerified is false.
+
+All six Square item descriptions still refer to September 26 pickup. Checkout instructions mention November 20–21, but the calculated pickup date observed on the 1 lb and 3 lb checkouts was December 5, 2026 at 10 am. Dashboard requires sign-in; the secure authentication request timed out, and a fresh dashboard tab still showed sign-in. Square settings, shared 500 lb inventory enforcement and sold-out behavior are unverified and unchanged. Do not describe the website's static harvestPounds field as an automatic inventory limit.
+
+No payment was made, order placed, or receipt email triggered. Payment completion and confirmation-email delivery require an authorized test order. A different About-page photo remains pending the owner's per-photo approval.

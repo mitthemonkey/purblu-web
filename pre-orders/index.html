@@ -1,21 +1,30 @@
 ---
 layout: layouts/base.njk
 title: Order PurBlu shrimp
-description: Choose your PurBlu shrimp package, from 1 to 20 pounds or a custom quantity, and continue to secure Square checkout.
+description: Order whole, head-on, shell-on PurBlu shrimp for November 20–21 pickup in Jordan, Minnesota. Limited quantities available.
 ---
 <article class="page shell order-page">
 <a class="back" href="/">← Back to PurBlu</a>
 <p class="eyebrow">PurBlu · Jordan, Minnesota</p>
 <h1>{{ title }}</h1>
 {% if harvest.squareCheckoutEnabled %}
+{% if not harvestIsPast %}
+<section class="notice" aria-labelledby="november-pickup-title">
+  <h2 id="november-pickup-title">Harvest pickup: {{ harvest.displayDate }}</h2>
+  <p><strong>Limited quantities available{% if harvest.harvestPounds %}: {{ harvest.harvestPounds }} lb for this harvest{% endif %}.</strong></p>
+  <p>{{ harvest.pickupWindow }} Central Time.</p>
+  <a href="#pickup-heading">Pickup address and instructions ↓</a>
+</section>
+{% endif %}
 {% if harvest.promotion %}
 <aside class="promo-banner" aria-label="Special offer">
-  <p>Use Code <strong>{{ harvest.promotion.code }}</strong> for <strong>${{ harvest.promotion.pricePerPound }}/Lb</strong></p>
+  <p>Use Code <strong>{{ harvest.promotion.code }}</strong> {% if harvest.promotion.priceVerified %}for <strong>${{ harvest.promotion.pricePerPound }}/Lb</strong>{% else %}at checkout{% endif %}</p>
 </aside>
 {% endif %}
 <div class="order-intro">
+  <p><strong>What you’re ordering: {{ harvest.productForm }}.</strong> Heads and shells are intact.</p>
   <p>Choose the amount that fits your table. {% if harvest.promotion %}Package prices below are before the promo code.{% else %}Every package is {{ harvest.pricePerPound | money }} per pound.{% endif %}</p>
-  <p class="small-note">Buy buttons open secure Square checkout in a new tab.</p>
+  <p class="small-note">Enter {{ harvest.promotion.code }} at checkout to apply the offer. Taxes and any applicable fees are shown in Square before payment. Buy buttons open secure Square checkout in a new tab.</p>
 </div>
 <section class="package-grid" aria-label="Shrimp packages">
   {% for package in harvest.squarePackages %}
@@ -30,8 +39,8 @@ description: Choose your PurBlu shrimp package, from 1 to 20 pounds or a custom 
 <section class="notice order-pickup" aria-labelledby="pickup-heading">
   <h2 id="pickup-heading">Pickup in Jordan</h2>
   <p>{{ harvest.pickupAddress }}</p>
-  {% if not harvestIsPast and harvest.date %}<p>Planned harvest: {{ harvest.displayDate }}, {{ harvest.pickupWindow }} Central Time.</p>{% endif %}
-  <p>Confirm availability and pickup arrangements before paying. <a href="/about/contact.html">Contact the farm</a> with any questions.</p>
+  {% if not harvestIsPast and harvest.date %}<p><strong>{{ harvest.displayDate }}</strong></p><ul>{% for day in harvest.pickupDays %}<li>{{ day.label }}: <strong>{{ day.hours }}</strong> Central Time</li>{% endfor %}</ul><p>Bring a cooler with ice or cold packs for the trip home.</p>{% endif %}
+  <p>Pickup is available during the windows above. Contact the farm before paying if the checkout details do not match, or if you need help confirming availability. <a href="/about/contact.html">Contact the farm</a> with any questions.</p>
 </section>
 {% elif harvestIsPast %}
 <p class="notice">The previously listed harvest date, {{ harvest.displayDate }}, has passed. A new date has not been confirmed on this website.</p>

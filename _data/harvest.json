@@ -1,7 +1,7 @@
 {
-  "date": "2026-09-26",
-  "displayDate": "September 26, 2026",
-  "pickupWindow": "9 am\u20135 pm",
+  "date": "2026-11-20",
+  "displayDate": "November 20–21, 2026",
+  "pickupWindow": "Friday, November 20, 4–6 pm; Saturday, November 21, 10 am–4 pm",
   "timezone": "America/Chicago",
   "pricePerPound": 22,
   "packagePounds": [
@@ -14,7 +14,7 @@
   "pickupAddress": "16650 Pueblo Blvd, Jordan, MN 55352",
   "availability": "unconfirmed",
   "productForm": "whole, head-on, shell-on shrimp",
-  "productFormConfirmed": false,
+  "productFormConfirmed": true,
   "orderUrl": "https://www.purblushrimp.com/pre-order",
   "orderUrlVerified": false,
   "paymentTerms": null,
@@ -59,6 +59,22 @@
   ],
   "promotion": {
     "code": "FIRSTHARVEST",
-    "pricePerPound": 19.99
-  }
+    "pricePerPound": 19.99,
+    "priceVerified": false
+  },
+  "endDate": "2026-11-21",
+  "pickupDays": [
+    {
+      "date": "2026-11-20",
+      "label": "Friday, November 20",
+      "hours": "4–6 pm"
+    },
+    {
+      "date": "2026-11-21",
+      "label": "Saturday, November 21",
+      "hours": "10 am–4 pm"
+    }
+  ],
+  "harvestPounds": 500,
+  "limitedQuantity": true
 }

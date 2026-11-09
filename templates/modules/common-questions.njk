@@ -1,7 +1,7 @@
 <section class="module faq-module"><div class="shell faq-grid">
   <div><p class="eyebrow">{{ eyebrow }}</p><h2 id="faq-title">{{ headline }}</h2><div class="module-copy">{{ content | safe }}</div></div>
   <div class="faqs" aria-labelledby="faq-title">
-    <details><summary>Where is pickup?</summary><p>{{ harvest.pickupAddress }}, during the announced pickup window.</p></details>
+    <details><summary>Where is pickup?</summary><p>{{ harvest.pickupAddress }}.{% if not harvestIsPast %} {{ harvest.pickupWindow }} Central Time.{% else %} Pickup hours will be shared with the next harvest.{% endif %}</p></details>
     <details><summary>What does “whole shrimp” mean?</summary><p>The head and shell are intact. You can cook them whole or clean and peel them first.</p></details>
     <details><summary>What quantities are available?</summary><p>{% if harvest.squareCheckoutEnabled %}Choose {% for pounds in harvest.packagePounds %}{{ pounds }} lb{% if not loop.last %}, {% endif %}{% endfor %}, or Custom Lbs, at {{ harvest.pricePerPound | money }} per pound. <a href="/pre-orders/index.html">View packages and buy buttons</a>.{% elif harvestIsPast %}Quantities and pricing for the next harvest will be shared when confirmed. <a href="/harvest-list/index.html">Get harvest alerts</a> or <a href="/about/contact.html">contact the farm</a>.{% else %}Planned packages: {% for pounds in harvest.packagePounds %}{{ pounds }} lb{% if not loop.last %}, {% endif %}{% endfor %}, at {{ harvest.pricePerPound | money }} per pound. Check the <a href="/pre-orders/index.html">harvest details</a> for ordering status.{% endif %}</p></details>
     <details><summary>Do you deliver?</summary><p>Delivery is not confirmed. Current harvest details are for pickup in Jordan.</p></details>

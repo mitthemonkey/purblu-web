@@ -9,9 +9,10 @@
       <a class="button coral" href="/harvest-list/index.html">Get harvest alerts <span aria-hidden="true">→</span></a>
       <p><a href="/about/contact.html">Ask about availability →</a></p>
       {% else %}
-      <p class="harvest-date"><span>{{ harvest.displayDate }}</span><small>{{ harvest.pickupWindow }} · Jordan pickup</small></p>
-      <dl class="harvest-facts"><div><dt>Price</dt><dd>{{ harvest.pricePerPound | money }}/lb</dd></div><div><dt>Packages</dt><dd>{% for pounds in harvest.packagePounds %}{{ pounds }} lb{% if not loop.last %} · {% endif %}{% endfor %}</dd></div><div><dt>Planned product</dt><dd>{{ harvest.productForm }}</dd></div></dl>
-      <a class="button coral" href="/pre-orders/index.html">View harvest details <span aria-hidden="true">→</span></a>
+      <p class="harvest-date"><span>{{ harvest.displayDate }}</span><small>{{ harvest.pickupWindow }} Central Time · Jordan pickup</small></p>
+      <dl class="harvest-facts"><div><dt>Price</dt><dd>{{ harvest.pricePerPound | money }}/lb</dd></div><div><dt>Packages</dt><dd>{% for pounds in harvest.packagePounds %}{{ pounds }} lb{% if not loop.last %} · {% endif %}{% endfor %}</dd></div><div><dt>Product</dt><dd>{{ harvest.productForm }}</dd></div></dl>
+      <p>Limited quantities available{% if harvest.harvestPounds %}: {{ harvest.harvestPounds }} lb for this harvest{% endif %}.</p>
+      <a class="button coral" href="/pre-orders/index.html">Order November shrimp <span aria-hidden="true">→</span></a>
       {% endif %}
     </div>
   </div>

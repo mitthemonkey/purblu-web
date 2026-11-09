@@ -7,6 +7,6 @@ export default {
     }).formatToParts(now);
     const value = type => parts.find(part => part.type === type).value;
     const today = `${value('year')}-${value('month')}-${value('day')}`;
-    return harvest.date < today;
+    return (harvest.endDate || harvest.date) < today;
   },
 };

@@ -1,7 +1,7 @@
 <section class="module product-module" aria-labelledby="product-title"><div class="shell split-grid">
   <figure class="module-image"><img src="{{ image }}" width="1536" height="1024" loading="lazy" alt="{{ imageAlt }}"></figure>
   <div><p class="eyebrow">{{ eyebrow }}</p><h2 id="product-title">{{ headline }}</h2><div class="module-copy">{{ content | safe }}</div>
-    {% if not harvestIsPast %}<p class="mini-label">Planned package sizes</p><div class="package-list" aria-label="Planned package sizes">{% for pounds in harvest.packagePounds %}<span>{{ pounds }} lb</span>{% endfor %}</div>{% endif %}
-    <p class="small-note">Available quantities, packaging, and shrimp size will be shared with each confirmed harvest.</p>
+    {% if not harvestIsPast %}<p class="mini-label">Package sizes</p><div class="package-list" aria-label="Package sizes">{% for pounds in harvest.packagePounds %}<span>{{ pounds }} lb</span>{% endfor %}</div>{% endif %}
+    <p class="small-note">{% if not harvestIsPast %}Limited quantities available{% if harvest.harvestPounds %}: {{ harvest.harvestPounds }} lb for this harvest{% endif %}. {% endif %}Packaging and shrimp size will be confirmed by the farm.</p>
   </div>
 </div></section>
