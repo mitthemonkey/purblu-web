@@ -1,16 +1,26 @@
 ---
 layout: layouts/page.njk
 permalink: /about/contact.html
-title: Contact PurBlu
+title: Contact and pickup location
+description: Find PurBlu Shrimp in Jordan, Minnesota. Get pickup directions, contact the farm, and follow PurBlu on Facebook and Instagram.
 ---
-<p>Questions about PurBlu or an upcoming harvest? Call our operations team or follow along on social media.</p>
+<p>Questions about PurBlu or an upcoming harvest? Contact the farm or follow along on social media.</p>
 <p><a href="mailto:{{ site.publicEmail }}">{{ site.publicEmail }}</a></p>
 <dl class="details">
     <div><dt>Operations</dt><dd><a href="tel:{{ site.publicPhone | digitsOnly }}">{{ site.publicPhone }}</a></dd></div>
-    <div><dt>Farm</dt><dd>{{ harvest.pickupAddress }}</dd></div>
+    <div><dt>Farm pickup</dt><dd>{{ harvest.pickupAddress }}</dd></div>
+    {% if not harvestIsPast and harvest.date %}<div><dt>Pickup hours</dt><dd>{{ harvest.pickupWindow }} Central Time.</dd></div>{% endif %}
 </dl>
 <div class="contact-links">
-    <a href="{{ site.facebook }}">Facebook ↗</a>
-    <a href="{{ site.instagram }}">Instagram ↗</a>
+    <a href="{{ site.facebook }}">Facebook: @PurBluShrimp ↗</a>
+    <a href="{{ site.instagram }}">Instagram: @PurBluShrimp ↗</a>
 </div>
-<p><a href="/pre-orders/index.html">View planned harvest and pickup details →</a></p>
+<section class="contact-location" aria-labelledby="location-heading">
+    <h2 id="location-heading">Find us for pickup</h2>
+    <p>Use the map below to find the farm. Please visit during the announced pickup hours or contact us to arrange a visit.</p>
+    <iframe class="contact-map" title="PurBlu Shrimp farm pickup location in Jordan, Minnesota" src="https://www.google.com/maps?q={{ harvest.pickupAddress | urlencode }}&amp;z=15&amp;output=embed" width="750" height="420" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="actions">
+        <a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ harvest.pickupAddress | urlencode }}" target="_blank" rel="noopener noreferrer">Get directions in Google Maps ↗</a>
+        <a class="button secondary" href="/pre-orders/index.html">View harvest and pickup details →</a>
+    </div>
+</section>
