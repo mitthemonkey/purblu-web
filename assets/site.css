@@ -19,3 +19,6 @@
 
 /* Contact-page pickup map */
 .contact-location{margin-top:42px}.contact-map{display:block;width:100%;max-width:100%;height:420px;border:1px solid var(--mist);border-radius:12px;background:var(--ice)}@media(max-width:540px){.contact-map{height:320px}.contact-links{flex-wrap:wrap}}
+
+/* Full-width farm photograph in the Morning Glory Valley story. */
+.about-story.wide-photo .about-story-grid{grid-template-columns:minmax(0,1fr);gap:40px}.about-story.wide-photo .about-story-grid>div{max-width:900px}.about-story.wide-photo .module-image{order:2;width:100%;max-width:none}.about-story.wide-photo .module-image img{width:100%;height:auto}

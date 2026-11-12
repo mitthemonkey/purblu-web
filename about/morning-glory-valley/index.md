@@ -10,6 +10,7 @@ imageAlt: Aerial view of Morning Glory Valley, showing farm buildings, fenced gr
 imageWidth: 1600
 imageHeight: 900
 reverse: true
+widePhoto: true
 ---
 Morning Glory Valley was established as a place where young adults could find discipleship, mentoring, encouragement, and opportunities to grow. Jean partnered with Mike and Deb to shape a farm community that brings faith, hospitality, and practical life experience together.
 
