@@ -2,7 +2,7 @@
 layout: layouts/page.njk
 permalink: /about/contact.html
 title: Contact and pickup location
-description: Find PurBlu Shrimp in Jordan, Minnesota. Get pickup directions, contact the farm, and follow PurBlu on Facebook and Instagram.
+description: Find PurBlu Shrimp in Jordan, Minnesota. Get pickup directions, contact the farm, and follow PurBlu on Facebook, Instagram, and TikTok.
 ---
 <p>Questions about PurBlu or an upcoming harvest? Contact the farm or follow along on social media.</p>
 <p><a href="mailto:{{ site.publicEmail }}">{{ site.publicEmail }}</a></p>
@@ -14,6 +14,7 @@ description: Find PurBlu Shrimp in Jordan, Minnesota. Get pickup directions, con
 <div class="contact-links">
     <a href="{{ site.facebook }}">Facebook: @PurBluShrimp ↗</a>
     <a href="{{ site.instagram }}">Instagram: @PurBluShrimp ↗</a>
+    {% if site.tiktok %}<a href="{{ site.tiktok }}">TikTok: @PurBluShrimp ↗</a>{% endif %}
 </div>
 <section class="contact-location" aria-labelledby="location-heading">
     <h2 id="location-heading">Find us for pickup</h2>
