@@ -5,10 +5,10 @@ template: modules/about-story.njk
 permalink: false
 eyebrow: Morning Glory Valley
 headline: A place for work, welcome, and personal growth.
-image: /assets/purblu-group-2026-09-11.webp
-imageAlt: The PurBlu and Morning Glory Valley group standing beside shrimp-growing tanks inside the facility.
+image: /assets/morning-glory-valley-aerial.webp
+imageAlt: Aerial view of Morning Glory Valley, showing farm buildings, fenced green fields, and surrounding trees.
 imageWidth: 1600
-imageHeight: 1200
+imageHeight: 900
 reverse: true
 ---
 Morning Glory Valley was established as a place where young adults could find discipleship, mentoring, encouragement, and opportunities to grow. Jean partnered with Mike and Deb to shape a farm community that brings faith, hospitality, and practical life experience together.
